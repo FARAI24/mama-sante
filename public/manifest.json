@@ -1,0 +1,11 @@
+{
+  "name": "MamaSanté",
+  "short_name": "MamaSanté",
+  "description": "Suivi de grossesse et santé du nouveau-né, basé sur les recommandations de l'OMS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf7",
+  "theme_color": "#c2417a",
+  "lang": "fr",
+  "icons": [{ "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }]
+}
