@@ -32,6 +32,29 @@ export function stopVoice() {
   window.speechSynthesis?.cancel();
 }
 
+// Noms de voix masculines connues (Windows, Android, Apple, Google) : on les évite
+const MALE = /paul|henri|claude|thomas|daniel|nicolas|guillaume|jean|antoine|fabrice|gerard|gérard|mathieu|remy|rémy|male|homme|george|david|mark|james|ryan|guy/i;
+// Voix féminines connues, par ordre de préférence (la plus naturelle d'abord)
+const FEMALE = /denise|vivienne|eloise|brigitte|coralie|jacqueline|josephine|yvette|hortense|julie|amelie|amélie|audrey|marie|aurelie|aurélie|celine|céline|google français|female|femme|samantha|sonia|libby|hazel|susan|zira|natasha|karen/i;
+
+const PREF_KEY = "mamasante-voix";
+export function setPreferredVoice(name: string) { try { localStorage.setItem(PREF_KEY, name); } catch {} }
+function preferredVoice() { try { return localStorage.getItem(PREF_KEY) ?? ""; } catch { return ""; } }
+
+/** Voix disponibles pour la langue, voix féminines en premier. */
+export function listVoices(lang: Lang) {
+  return voicesFor(lang)
+    .filter((v) => !MALE.test(v.name))
+    .sort((a, b) => Number(FEMALE.test(b.name)) - Number(FEMALE.test(a.name)) || Number(b.localService) - Number(a.localService));
+}
+
+function chooseVoice(lang: Lang) {
+  const all = voicesFor(lang);
+  const pref = all.find((v) => v.name === preferredVoice());
+  if (pref) return pref;
+  return all.find((v) => FEMALE.test(v.name)) ?? all.find((v) => !MALE.test(v.name)) ?? all[0];
+}
+
 function voicesFor(lang: Lang) {
   const code = lang === "en" ? "en" : "fr";
   return (window.speechSynthesis?.getVoices() ?? []).filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(code));
@@ -50,11 +73,11 @@ function tts(text: string, lang: Lang, onEnd?: () => void) {
   const synth = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang === "en" ? "en-GB" : "fr-FR";
-  const local = voicesFor(lang);
-  const v = local.find((x) => /female|femme|amelie|audrey|marie|julie|denise|google français/i.test(x.name)) ?? local[0];
+  const v = chooseVoice(lang);
   if (v) u.voice = v;
-  u.rate = 0.85;
-  u.pitch = 0.85;
+  // voix de femme douce et posée : un peu plus lente, hauteur naturelle (pas plus grave)
+  u.rate = 0.88;
+  u.pitch = 1.05;
   u.volume = 1;
   u.onend = () => onEnd?.();
   u.onerror = () => onEnd?.();

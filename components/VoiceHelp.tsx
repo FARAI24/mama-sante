@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
-import { say, voiceStatus } from "@/lib/voice";
+import { listVoices, say, setPreferredVoice, voiceStatus } from "@/lib/voice";
 
 /** Petit encadré qui vérifie que le téléphone peut parler, et explique quoi faire sinon. */
 export default function VoiceHelp() {
@@ -18,13 +18,25 @@ export default function VoiceHelp() {
   }, [lang]);
 
   if (status === "ok" || status === "loading") {
+    const voices = status === "ok" ? listVoices(lang) : [];
+    const test = () => say(t({ fr: "Bonjour ma fille. Tu m'entends bien ?", en: "Hello my child. Can you hear me well?" }), lang);
     return (
-      <button
-        onClick={() => say(t({ fr: "Bonjour ma fille. Tu m'entends bien ?", en: "Hello my child. Can you hear me well?" }), lang)}
-        className="text-sm underline text-soin-700"
-      >
-        🔈 {t({ fr: "Tester le son", en: "Test the sound" })}
-      </button>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <button onClick={test} className="underline text-soin-700">🔈 {t({ fr: "Tester le son", en: "Test the sound" })}</button>
+        {voices.length > 1 && (
+          <label className="flex items-center gap-2">
+            {t({ fr: "Voix :", en: "Voice:" })}
+            <select
+              className="rounded-lg border border-mama-100 px-2 py-1"
+              defaultValue=""
+              onChange={(e) => { setPreferredVoice(e.target.value); test(); }}
+            >
+              <option value="">{t({ fr: "Automatique", en: "Automatic" })}</option>
+              {voices.map((v) => <option key={v.name} value={v.name}>{v.name.replace(/Microsoft |Google |Online \(Natural\)|- French.*| \(.*\)/g, "").trim() || v.name}</option>)}
+            </select>
+          </label>
+        )}
+      </div>
     );
   }
 
