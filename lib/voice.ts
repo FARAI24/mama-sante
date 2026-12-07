@@ -2,14 +2,28 @@
 
 /**
  * Voix de la grand-mère.
- * 1) On joue d'abord l'enregistrement réel s'il existe : /audio/<cle>-<langue>.mp3
- *    (à enregistrer avec une vraie grand-mère ou une sage-femme : voir README, section « Voix »).
- * 2) Sinon, synthèse vocale du téléphone (français / anglais), plus lente et plus grave
- *    pour une voix de femme âgée. Le fulfulde n'existe pas en synthèse : il faut des enregistrements.
+ * 1) Si un enregistrement réel existe (listé dans /audio/index.json), on le joue :
+ *    /audio/<cle>-<langue>.mp3 — voir ENREGISTREMENTS_VOIX.md.
+ * 2) Sinon, synthèse vocale du téléphone (français / anglais), plus lente et plus grave.
+ *    Le fulfulde n'existe pas en synthèse : il faut des enregistrements.
+ * La parole est toujours lancée directement depuis un appui sur un bouton :
+ * les navigateurs mobiles bloquent le son qui démarre tout seul.
  */
 import type { Lang } from "./i18n";
 
 let current: HTMLAudioElement | null = null;
+let recorded: Set<string> | null = null;
+
+// Liste des enregistrements disponibles, ex. ["question-bleeding-fr", "conseil-fer-ff"]
+if (typeof window !== "undefined") {
+  fetch("/audio/index.json")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list: string[]) => { recorded = new Set(list); })
+    .catch(() => { recorded = new Set(); });
+  // charge la liste des voix du téléphone (elle arrive parfois en retard)
+  window.speechSynthesis?.getVoices();
+  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
 
 export function stopVoice() {
   if (typeof window === "undefined") return;
@@ -18,39 +32,50 @@ export function stopVoice() {
   window.speechSynthesis?.cancel();
 }
 
-function pickVoice(lang: Lang): SpeechSynthesisVoice | undefined {
+function voicesFor(lang: Lang) {
   const code = lang === "en" ? "en" : "fr";
-  const voices = window.speechSynthesis?.getVoices() ?? [];
-  const local = voices.filter((v) => v.lang.toLowerCase().startsWith(code));
-  // on préfère une voix féminine quand le téléphone l'indique dans le nom
-  return (
-    local.find((v) => /female|femme|amelie|audrey|marie|julie|google français/i.test(v.name)) ??
-    local[0]
-  );
+  return (window.speechSynthesis?.getVoices() ?? []).filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(code));
+}
+
+/** "ok" : le téléphone sait parler cette langue · "no-voice" : aucune voix installée · "unsupported" : navigateur trop ancien */
+export function voiceStatus(lang: Lang): "ok" | "no-voice" | "unsupported" | "loading" {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unsupported";
+  const all = window.speechSynthesis.getVoices();
+  if (all.length === 0) return "loading";
+  return voicesFor(lang).length > 0 ? "ok" : "no-voice";
 }
 
 function tts(text: string, lang: Lang, onEnd?: () => void) {
   if (!("speechSynthesis" in window)) return onEnd?.();
+  const synth = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang === "en" ? "en-GB" : "fr-FR";
-  const v = pickVoice(lang);
+  const local = voicesFor(lang);
+  const v = local.find((x) => /female|femme|amelie|audrey|marie|julie|denise|google français/i.test(x.name)) ?? local[0];
   if (v) u.voice = v;
   u.rate = 0.85;
   u.pitch = 0.85;
+  u.volume = 1;
   u.onend = () => onEnd?.();
   u.onerror = () => onEnd?.();
-  window.speechSynthesis.speak(u);
+  // Chrome reste parfois « en pause » : on le relance avant de parler
+  synth.resume();
+  synth.speak(u);
 }
 
-/** Fait parler la grand-mère. `key` = nom de l'enregistrement audio (facultatif). */
+/** Fait parler la grand-mère. À appeler directement dans un clic. */
 export function say(text: string, lang: Lang, key?: string, onEnd?: () => void) {
   if (typeof window === "undefined") return;
   stopVoice();
-  if (!key) return tts(text, lang, onEnd);
-  const a = new Audio(`/audio/${key}-${lang}.mp3`);
-  current = a;
-  a.onended = () => onEnd?.();
-  a.play().catch(() => { current = null; tts(text, lang, onEnd); });
+  const file = key ? `${key}-${lang}` : null;
+  if (file && recorded?.has(file)) {
+    const a = new Audio(`/audio/${file}.mp3`);
+    current = a;
+    a.onended = () => onEnd?.();
+    a.play().catch(() => { current = null; tts(text, lang, onEnd); });
+    return;
+  }
+  tts(text, lang, onEnd);
 }
 
 /** Reconnaissance vocale « oui / non » (Chrome Android, français et anglais seulement). */

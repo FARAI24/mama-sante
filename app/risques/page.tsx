@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import VoiceHelp from "@/components/VoiceHelp";
 import Link from "next/link";
 import { useLang, type T } from "@/lib/i18n";
 import { DANGER_SIGNS, NEWBORN_DANGER, RISK_FACTORS } from "@/lib/content";
@@ -35,15 +36,12 @@ function VoiceQuiz({ onDone, onCancel }: { onDone: (signs: string[], factors: st
   const [listening, setListening] = useState(false);
   const [notHeard, setNotHeard] = useState(false);
   const q = QUESTIONS[i];
-  const intro = q.kind === "sign"
+  const introOf = (x: Q) => x.kind === "sign"
     ? t({ fr: "As-tu ce signe maintenant ?", en: "Do you have this sign now?" })
     : t({ fr: "Est-ce ton cas ?", en: "Is this your case?" });
+  const intro = introOf(q);
 
-  useEffect(() => {
-    say(`${t(q.text)}. ${intro}`, lang, `question-${q.id}`);
-    return () => stopVoice();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, lang]);
+  useEffect(() => () => stopVoice(), []);
 
   const answer = (isYes: boolean) => {
     const next = isYes ? [...yes, q.id] : yes;
@@ -52,11 +50,16 @@ function VoiceQuiz({ onDone, onCancel }: { onDone: (signs: string[], factors: st
     // un signe de danger suffit : on arrête tout de suite et on donne l'alerte
     if (isYes && q.kind === "sign") return finish(next);
     if (i + 1 >= QUESTIONS.length) return finish(next);
+    const nq = QUESTIONS[i + 1];
+    say(`${t(nq.text)}. ${introOf(nq)}`, lang, `question-${nq.id}`); // lu tout de suite, dans le clic
     setI(i + 1);
   };
 
   const finish = (ids: string[]) => {
-    stopVoice();
+    const s = ids.filter((x) => DANGER_SIGNS.some((d) => d.id === x));
+    const sc = RISK_FACTORS.filter((f) => ids.includes(f.id)).reduce((a, f) => a + f.weight, 0);
+    const lvl: keyof typeof RESULT_TEXT = s.length > 0 ? "urgent" : sc >= 2 ? "watch" : "ok";
+    say(t(RESULT_TEXT[lvl]), lang, `resultat-${lvl}`); // résultat lu tout de suite
     onDone(ids.filter((x) => DANGER_SIGNS.some((s) => s.id === x)), ids.filter((x) => RISK_FACTORS.some((f) => f.id === x)));
   };
 
@@ -113,16 +116,7 @@ export default function Risques() {
   const score = RISK_FACTORS.filter((f) => factors.includes(f.id)).reduce((s, f) => s + f.weight, 0);
   const level: keyof typeof RESULT_TEXT = signs.length > 0 ? "urgent" : score >= 2 ? "watch" : "ok";
 
-  const showResult = (speak: boolean) => {
-    setChecked(true);
-    if (speak) setTimeout(() => say(t(RESULT_TEXT[level]), lang, `resultat-${level}`), 50);
-  };
-
-  // après le questionnaire vocal : résultat lu à voix haute
-  const [speakNext, setSpeakNext] = useState(false);
-  useEffect(() => {
-    if (speakNext) { setSpeakNext(false); say(t(RESULT_TEXT[level]), lang, `resultat-${level}`); }
-  }, [speakNext, level, lang, t]);
+  const showResult = () => setChecked(true);
 
   return (
     <div className="space-y-6">
@@ -132,13 +126,14 @@ export default function Risques() {
       {quiz ? (
         <VoiceQuiz
           onCancel={() => setQuiz(false)}
-          onDone={(s, f) => { setSigns(s); setFactors(f); setQuiz(false); setChecked(true); setSpeakNext(true); }}
+          onDone={(s, f) => { setSigns(s); setFactors(f); setQuiz(false); setChecked(true); }}
         />
       ) : (
         <>
-          <button onClick={() => { setChecked(false); setSigns([]); setFactors([]); setQuiz(true); }} className="btn w-full text-lg py-4 bg-mama-500 text-white">
+          <button onClick={() => { setChecked(false); setSigns([]); setFactors([]); setQuiz(true); say(`${t(QUESTIONS[0].text)}. ${t({ fr: "As-tu ce signe maintenant ?", en: "Do you have this sign now?" })}`, lang, `question-${QUESTIONS[0].id}`); }} className="btn w-full text-lg py-4 bg-mama-500 text-white">
             🗣️ {t({ fr: "Réponds avec la grand-mère (questions à voix haute)", en: "Answer with Grandma (questions read aloud)" })}
           </button>
+          <VoiceHelp />
 
           <section className="card border-red-200">
             <h2 className="font-semibold text-red-700 mb-3">{t({ fr: "1. As-tu un de ces signes maintenant ?", en: "1. Do you have any of these signs now?" })}</h2>
@@ -166,7 +161,7 @@ export default function Risques() {
             </div>
           </section>
 
-          <button onClick={() => showResult(false)} className="btn bg-mama-500 text-white w-full text-lg">{t({ fr: "Voir le résultat", en: "See the result" })}</button>
+          <button onClick={showResult} className="btn bg-mama-500 text-white w-full text-lg">{t({ fr: "Voir le résultat", en: "See the result" })}</button>
         </>
       )}
 

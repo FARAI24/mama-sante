@@ -27,6 +27,8 @@ export const UI = {
   navTracking: { fr: "Mon suivi", en: "My tracking" },
   navRisks: { fr: "Signes de danger", en: "Danger signs" },
   navAdvice: { fr: "Conseils", en: "Advice" },
+  navLearn: { fr: "Apprendre les gestes", en: "Learn gestures" },
+  navMidwife: { fr: "Sage-femme en vidéo", en: "Midwife by video" },
   navCenters: { fr: "Centres de santé", en: "Health centres" },
   navData: { fr: "Données OMS", en: "WHO data" },
   navCommunity: { fr: "Entre mamans", en: "Mothers' space" },

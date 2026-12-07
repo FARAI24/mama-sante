@@ -2,8 +2,8 @@
    - Pages : réseau d'abord, sinon la dernière version enregistrée.
    - Fichiers du site (_next/static, icônes, audios) : enregistrés au premier passage.
    - Carte, OpenStreetMap et données OMS : nécessitent une connexion. */
-const VERSION = "mamasante-v2";
-const PAGES = ["/", "/suivi", "/risques", "/conseils", "/centres", "/donnees", "/communaute"];
+const VERSION = "mamasante-v5";
+const PAGES = ["/", "/suivi", "/risques", "/conseils", "/apprendre", "/sage-femme", "/centres", "/donnees", "/communaute"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(PAGES)).then(() => self.skipWaiting()));

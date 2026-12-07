@@ -29,6 +29,7 @@ Puis ouvre http://localhost:3000
 - Contenus santé (conseils, signes de danger, calendrier) : `lib/content.ts`
 - Indicateurs OMS : `app/api/who/route.ts` (liste complète des codes : https://ghoapi.azureedge.net/api/Indicator)
 - Audios : `public/audio/<id>-<langue>.mp3` (ex. `fer-fr.mp3`) puis `audio: "oui"` dans le conseil
+- Numéro WhatsApp et horaires des sages-femmes (séances vidéo) : `lib/config.ts`
 - Règles pour l'agent IA : `AGENTS.md` · Prompts prêts : `PROMPTS_ANTIGRAVITY.md`
 
 ## Avant la mise en ligne publique

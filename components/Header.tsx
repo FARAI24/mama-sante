@@ -11,6 +11,8 @@ const NAV = [
   { href: "/suivi", key: "navTracking" },
   { href: "/risques", key: "navRisks" },
   { href: "/conseils", key: "navAdvice" },
+  { href: "/apprendre", key: "navLearn" },
+  { href: "/sage-femme", key: "navMidwife" },
   { href: "/centres", key: "navCenters" },
   { href: "/donnees", key: "navData" },
   { href: "/communaute", key: "navCommunity" },

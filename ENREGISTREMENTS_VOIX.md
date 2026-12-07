@@ -53,3 +53,36 @@ Faire valider la traduction fulfulde par une sage-femme qui parle la langue.
 | 40 | `conseil-bebe` | Les premiers soins du bébé. Sèche le bébé, mets-le peau contre peau sur ta poitrine et allaite-le dans la première heure. Donne seulement le lait maternel pendant 6 mois. Garde-le au chaud et le cordon propre et sec. Un bébé petit ou prématuré a besoin de la méthode kangourou. | |
 | 41 | `conseil-postnatal` | Les visites après la naissance. Toi et ton bébé devez être vus par un agent de santé : dans les 24 heures, puis vers le 3e jour, entre le 7e et le 14e jour, et à 6 semaines. | |
 | 42 | `signes-bebe` | Si ton bébé a un de ces signes, emmène-le tout de suite au centre de santé : ne tète pas ou tète mal ; convulsions ; respire vite ou difficilement ; le bas de la poitrine se creuse ; corps très chaud ou très froid ; bouge seulement quand on le stimule ; peau jaune dans les 24 premières heures, ou paumes et plantes des pieds jaunes. | |
+| 43 | `bulle-apprendre` | Viens, je vais te montrer comment prendre soin de ton bébé. Choisis une leçon. | |
+| 44 | `geste-porter-1` | Toujours soutenir la tête. Le cou du nouveau-né est encore faible. Quand tu le prends, glisse une main sous sa tête et sa nuque, l'autre sous ses fesses. | |
+| 45 | `geste-porter-2` | Ne jamais secouer bébé. Même s'il pleure beaucoup, ne le secoue jamais : cela peut abîmer son cerveau pour toujours. Si tu es fatiguée ou énervée, pose-le en sécurité sur le dos et demande de l'aide. | |
+| 46 | `geste-porter-3` | Bien le porter au dos. Son visage doit toujours être visible et dégagé, le nez libre pour respirer. Sa tête est soutenue, ses jambes écartées autour de toi. Pour un tout petit bébé, porte-le plutôt devant, contre ta poitrine. | |
+| 47 | `geste-porter-4` | Danger : visage couvert. Ne serre pas le pagne sur sa tête et son visage : il peut étouffer sans faire de bruit. Regarde-le souvent quand il est au dos. | |
+| 48 | `quiz-porter` | Quand bébé est porté au dos, son visage peut être couvert par le pagne. | |
+| 49 | `quiz-porter-bon` | Bravo ma fille ! Non ! Son visage doit toujours rester visible et son nez libre pour respirer. | |
+| 50 | `quiz-porter-faux` | Pas tout à fait. Non ! Son visage doit toujours rester visible et son nez libre pour respirer. | |
+| 51 | `geste-allaiter-1` | Dans la première heure. Mets bébé au sein dans l'heure qui suit la naissance. Le premier lait, jaune et épais, est précieux : il le protège contre les maladies. Ne le jette pas. | |
+| 52 | `geste-allaiter-2` | La bonne position. Le corps de bébé est tout contre toi, ventre contre ventre. Sa tête et son corps sont bien alignés, face au sein. Tu soutiens tout son corps, pas seulement sa tête. | |
+| 53 | `geste-allaiter-3` | La bonne prise du sein. Sa bouche est grande ouverte, sa lèvre du bas est retournée vers l'extérieur, son menton touche le sein, et on voit plus de peau foncée au-dessus de sa bouche qu'en dessous. Tu ne dois pas avoir mal. | |
+| 54 | `geste-allaiter-4` | Seulement le lait maternel. Pendant 6 mois, donne seulement ton lait, jour et nuit, chaque fois qu'il le demande. Pas d'eau, pas de tisane, pas d'autre aliment : ton lait suffit, même quand il fait chaud. | |
+| 55 | `quiz-allaiter` | Quand il fait très chaud, il faut donner de l'eau au bébé de 2 mois. | |
+| 56 | `quiz-allaiter-bon` | Bravo ma fille ! Non. Avant 6 mois, le lait maternel contient toute l'eau dont bébé a besoin. Allaite plus souvent quand il fait chaud. | |
+| 57 | `quiz-allaiter-faux` | Pas tout à fait. Non. Avant 6 mois, le lait maternel contient toute l'eau dont bébé a besoin. Allaite plus souvent quand il fait chaud. | |
+| 58 | `geste-coucher-1` | Toujours sur le dos. Pour dormir, couche bébé sur le dos, sur une surface ferme et plate. C'est la position la plus sûre, pour la sieste comme pour la nuit. | |
+| 59 | `geste-coucher-2` | Danger : sur le ventre et objets mous. Ne le couche pas sur le ventre. Pas d'oreiller, pas de grosse couverture, pas de coussin près de son visage : il pourrait étouffer. | |
+| 60 | `geste-coucher-3` | Sous la moustiquaire, près de toi. Bébé dort dans la même pièce que toi, sous une moustiquaire imprégnée, chaque nuit. Le paludisme est très dangereux pour les petits bébés. | |
+| 61 | `quiz-coucher` | Pour dormir, bébé doit être couché sur le dos. | |
+| 62 | `quiz-coucher-bon` | Bravo ma fille ! Oui ! Sur le dos, sur une surface ferme, sans objets mous autour. | |
+| 63 | `quiz-coucher-faux` | Pas tout à fait. Oui ! Sur le dos, sur une surface ferme, sans objets mous autour. | |
+| 64 | `geste-kangourou-1` | Peau contre peau. Bébé, en couche et avec un bonnet, est posé debout sur ta poitrine nue, entre tes seins, les jambes repliées comme une grenouille. Sa tête est tournée sur le côté pour bien respirer. | |
+| 65 | `geste-kangourou-2` | Bien attaché avec le pagne. Un pagne passe autour de vous deux pour le tenir. Tu peux te reposer, marcher, dormir à moitié assise. Le papa ou la grand-mère peuvent aussi le faire. | |
+| 66 | `geste-kangourou-3` | Pour les bébés petits ou nés trop tôt. Un bébé qui pèse moins de 2,5 kg ou qui est né avant terme a besoin d'être en kangourou le plus longtemps possible, jour et nuit. Cela lui sauve la vie. Demande à la sage-femme de te montrer. | |
+| 67 | `quiz-kangourou` | La méthode kangourou est utile surtout pour les bébés petits ou prématurés. | |
+| 68 | `quiz-kangourou-bon` | Bravo ma fille ! Oui ! Le peau à peau garde bébé au chaud, l'aide à téter et à grandir. | |
+| 69 | `quiz-kangourou-faux` | Pas tout à fait. Oui ! Le peau à peau garde bébé au chaud, l'aide à téter et à grandir. | |
+| 70 | `geste-cordon-1` | Cordon propre et sec. Lave-toi les mains avant de toucher le cordon. Laisse-le à l'air, propre et sec. Il tombera tout seul en une à deux semaines. Applique seulement ce que l'agent de santé t'a donné. | |
+| 71 | `geste-cordon-2` | Danger : rien dessus. Ne mets ni beurre, ni cendre, ni poudre, ni bouse, ni pommade traditionnelle sur le cordon : cela peut donner le tétanos ou une infection grave. Si le cordon devient rouge, gonflé, sent mauvais ou coule, va au centre de santé. | |
+| 72 | `geste-cordon-3` | Garder bébé au chaud. Sèche-le bien dès la naissance, couvre sa tête avec un bonnet et garde-le contre toi. Attends au moins 24 heures avant son premier bain. | |
+| 73 | `quiz-cordon` | On peut mettre de la cendre sur le cordon pour qu'il sèche plus vite. | |
+| 74 | `quiz-cordon-bon` | Bravo ma fille ! Non, surtout pas ! La cendre et les produits traditionnels peuvent donner le tétanos. Le cordon doit rester propre et sec. | |
+| 75 | `quiz-cordon-faux` | Pas tout à fait. Non, surtout pas ! La cendre et les produits traditionnels peuvent donner le tétanos. Le cordon doit rester propre et sec. | |

@@ -9,6 +9,7 @@ const TILES: { href: string; mood: Mood; item?: Item; title: (typeof UI)[keyof t
   { href: "/suivi", mood: "explain", item: "calendar", title: UI.navTracking, desc: { fr: "Calcule ta semaine de grossesse et tes prochaines visites.", en: "Find your pregnancy week and your next visits." } },
   { href: "/risques", mood: "alert", title: UI.navRisks, desc: { fr: "Vérifie en 1 minute si tu dois aller au centre de santé.", en: "Check in 1 minute if you need to go to a health centre." } },
   { href: "/conseils", mood: "listen", title: UI.navAdvice, desc: { fr: "Conseils simples à lire, écouter ou regarder.", en: "Simple advice to read, listen to or watch." } },
+  { href: "/apprendre", mood: "baby", title: UI.navLearn, desc: { fr: "Porter, allaiter, coucher bébé : la grand-mère te montre.", en: "Carry, feed, put baby to sleep: Grandma shows you." } },
   { href: "/centres", mood: "point", title: UI.navCenters, desc: { fr: "Trouve les centres de santé autour de toi.", en: "Find health centres near you." } },
   { href: "/donnees", mood: "explain", item: "chart", title: UI.navData, desc: { fr: "Les vrais chiffres de l'OMS sur la santé des mères et des bébés.", en: "Real WHO figures on mothers' and babies' health." } },
   { href: "/communaute", mood: "open", title: UI.navCommunity, desc: { fr: "Échange avec d'autres femmes enceintes.", en: "Talk with other pregnant women." } },
