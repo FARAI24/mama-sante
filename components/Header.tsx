@@ -4,15 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LANGS, UI, useLang, type Lang } from "@/lib/i18n";
+import { GrandmaPhoto } from "@/components/Grandma";
 
 const NAV = [
-  { href: "/", key: "navHome", icon: "🏠" },
-  { href: "/suivi", key: "navTracking", icon: "🤰" },
-  { href: "/risques", key: "navRisks", icon: "🚨" },
-  { href: "/conseils", key: "navAdvice", icon: "🎧" },
-  { href: "/centres", key: "navCenters", icon: "📍" },
-  { href: "/donnees", key: "navData", icon: "📊" },
-  { href: "/communaute", key: "navCommunity", icon: "💬" },
+  { href: "/", key: "navHome" },
+  { href: "/suivi", key: "navTracking" },
+  { href: "/risques", key: "navRisks" },
+  { href: "/conseils", key: "navAdvice" },
+  { href: "/centres", key: "navCenters" },
+  { href: "/donnees", key: "navData" },
+  { href: "/communaute", key: "navCommunity" },
 ] as const;
 
 export default function Header() {
@@ -23,7 +24,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-[1000] bg-white/95 backdrop-blur border-b border-mama-100">
       <div className="mx-auto max-w-5xl flex items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-mama-600">🌸 {t(UI.appName)}</Link>
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold text-mama-600"><GrandmaPhoto size={42} className="!border-2" />{t(UI.appName)}</Link>
         <div className="flex items-center gap-2">
           <select
             aria-label="Langue / Language"
@@ -47,7 +48,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 ${path === n.href ? "bg-mama-500 text-white" : "hover:bg-mama-50"}`}
               >
-                <span aria-hidden>{n.icon}</span>{t(UI[n.key])}
+                {t(UI[n.key])}
               </Link>
             </li>
           ))}

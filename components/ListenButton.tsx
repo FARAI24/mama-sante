@@ -1,46 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { UI, useLang } from "@/lib/i18n";
+import { say, stopVoice } from "@/lib/voice";
 
 /**
- * Lecture audio d'un texte, pour les femmes qui lisent difficilement.
- * 1) Si un fichier audio enregistré existe (voix locale), on le joue.
- * 2) Sinon on utilise la synthèse vocale du téléphone (marche bien en français/anglais,
- *    pas en fulfulde : pour le fulfulde il faut des enregistrements réels).
+ * Bouton pour entendre un texte avec la voix de la grand-mère.
+ * `audioKey` : nom de l'enregistrement réel (/audio/<audioKey>-<langue>.mp3), joué s'il existe.
+ * `compact` : petit bouton rond 🔊 (pour les questions et les bulles).
  */
-export default function ListenButton({ text, audioSrc }: { text: string; audioSrc?: string }) {
+export default function ListenButton({ text, audioKey, compact = false }: { text: string; audioKey?: string; compact?: boolean }) {
   const { t, lang } = useLang();
   const [playing, setPlaying] = useState(false);
+  useEffect(() => () => stopVoice(), []);
 
-  const play = () => {
-    if (audioSrc) {
-      const a = new Audio(audioSrc);
-      a.onended = () => setPlaying(false);
-      a.play().then(() => setPlaying(true)).catch(() => speak());
-      return;
-    }
-    speak();
-  };
-
-  const speak = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === "en" ? "en-GB" : "fr-FR";
-    u.rate = 0.9;
-    u.onend = () => setPlaying(false);
-    window.speechSynthesis.speak(u);
+  const toggle = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (playing) { stopVoice(); setPlaying(false); return; }
     setPlaying(true);
+    say(text, lang, audioKey, () => setPlaying(false));
   };
 
-  const stop = () => {
-    window.speechSynthesis?.cancel();
-    setPlaying(false);
-  };
+  if (compact)
+    return (
+      <button
+        onClick={toggle}
+        aria-label={playing ? t(UI.stop) : t(UI.listen)}
+        className={`shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-full border text-lg ${playing ? "bg-soin-500 text-white border-soin-500" : "bg-soin-50 text-soin-700 border-soin-500/30"}`}
+      >
+        {playing ? "⏹" : "🔊"}
+      </button>
+    );
 
   return (
-    <button onClick={playing ? stop : play} className="btn bg-soin-50 text-soin-700 border border-soin-500/30">
+    <button onClick={toggle} className="btn bg-soin-50 text-soin-700 border border-soin-500/30">
       {playing ? "⏹ " + t(UI.stop) : "🔊 " + t(UI.listen)}
     </button>
   );

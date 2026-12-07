@@ -19,7 +19,9 @@ body {
   line-height: 1.55;
 }
 
-/* Gros boutons tactiles, lisibles même sur petit téléphone */
+/* Gros boutons tactiles, lisibles même sur petit téléphone.
+   Dans @layer components pour que les classes Tailwind (md:hidden…) gardent la priorité. */
+@layer components {
 .btn {
   display: inline-flex;
   align-items: center;
@@ -36,4 +38,5 @@ body {
   border-radius: 1.1rem;
   padding: 1.1rem;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
 }

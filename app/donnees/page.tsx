@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLang, type T } from "@/lib/i18n";
 import { GLOBAL_TARGETS } from "@/lib/content";
+import { Speech } from "@/components/Grandma";
+
 
 type Point = { year: number; value: number };
 type Resp = { data: Record<string, { code: string; series: Point[] }> };
@@ -52,8 +54,8 @@ export default function Donnees() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">📊 {t({ fr: "La santé des mères et des bébés en chiffres", en: "Mothers' and babies' health in figures" })}</h1>
-      <p className="text-gray-600">{t({ fr: "Données officielles de l'Observatoire mondial de la santé (OMS), mises à jour automatiquement.", en: "Official data from the WHO Global Health Observatory, updated automatically." })}</p>
+      <h1 className="text-2xl font-bold">{t({ fr: "La santé des mères et des bébés en chiffres", en: "Mothers' and babies' health in figures" })}</h1>
+      <Speech mood="explain" audioKey="bulle-donnees">{t({ fr: "Ces chiffres officiels de l'OMS montrent pourquoi chaque visite compte. Ils se mettent à jour tout seuls.", en: "These official WHO figures show why every visit matters. They update automatically." })}</Speech>
 
       <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-lg border border-mama-100 p-3 text-lg">
         {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}

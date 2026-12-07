@@ -3,19 +3,21 @@
 import { useLang } from "@/lib/i18n";
 import { ADVICE } from "@/lib/content";
 import ListenButton from "@/components/ListenButton";
+import Grandma, { Speech } from "@/components/Grandma";
+
 
 export default function Conseils() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">🎧 {t({ fr: "Conseils pour une grossesse en bonne santé", en: "Advice for a healthy pregnancy" })}</h1>
-      <p className="text-gray-600">{t({ fr: "Appuie sur « Écouter » pour entendre chaque conseil.", en: "Tap \"Listen\" to hear each piece of advice." })}</p>
+      <h1 className="text-2xl font-bold">{t({ fr: "Conseils pour une grossesse en bonne santé", en: "Advice for a healthy pregnancy" })}</h1>
+      <Speech mood="listen" audioKey="bulle-conseils">{t({ fr: "Appuie sur « Écouter » et je te lis chaque conseil.", en: "Tap \"Listen\" and I will read each piece of advice to you." })}</Speech>
 
       <div className="grid gap-4 md:grid-cols-2">
         {ADVICE.map((a) => (
           <article key={a.id} className="card flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-4xl" aria-hidden>{a.icon}</span>
+              <Grandma mood={a.baby ? "baby" : "explain"} item={a.item} size={76} className="shrink-0" />
               <h2 className="text-lg font-semibold">{t(a.title)}</h2>
             </div>
             <p>{t(a.body)}</p>
@@ -27,7 +29,7 @@ export default function Conseils() {
               )
             )}
             <div className="mt-auto">
-              <ListenButton text={`${t(a.title)}. ${t(a.body)}`} audioSrc={a.audio ? `/audio/${a.id}-${lang}.mp3` : undefined} />
+              <ListenButton text={`${t(a.title)}. ${t(a.body)}`} audioKey={`conseil-${a.id}`} />
             </div>
           </article>
         ))}

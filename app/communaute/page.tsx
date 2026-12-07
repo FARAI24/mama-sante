@@ -1,6 +1,8 @@
 "use client";
 
 import { useLang } from "@/lib/i18n";
+import { Speech } from "@/components/Grandma";
+
 
 /**
  * Espace d'entraide — ÉTAPE 2 du projet.
@@ -18,7 +20,8 @@ export default function Communaute() {
   ];
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">💬 {t({ fr: "Entre mamans", en: "Mothers' space" })}</h1>
+      <h1 className="text-2xl font-bold">{t({ fr: "Entre mamans", en: "Mothers' space" })}</h1>
+      <Speech mood="open" audioKey="bulle-communaute">{t({ fr: "Ici, on s'entraide comme au village : on écoute, on partage, on se soutient.", en: "Here we help each other like in the village: we listen, share and support each other." })}</Speech>
       <div className="card bg-mama-50">
         <p className="font-semibold">🚧 {t({ fr: "Bientôt disponible", en: "Coming soon" })}</p>
         <p>{t({ fr: "Ici, tu pourras poser tes questions et partager ton expérience avec d'autres femmes enceintes de ta région, par écrit ou par message vocal.", en: "Here you will be able to ask questions and share your experience with other pregnant women in your area, in writing or by voice message." })}</p>

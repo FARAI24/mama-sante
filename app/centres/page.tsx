@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import type { Map as LMap, LayerGroup } from "leaflet";
 import { useLang } from "@/lib/i18n";
+import { Speech } from "@/components/Grandma";
+
 
 type OsmEl = { id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
 type Place = { id: number; name: string; kind: string; lat: number; lon: number; phone?: string; dist: number };
@@ -96,7 +98,8 @@ export default function Centres() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">📍 {t({ fr: "Centres de santé près de moi", en: "Health centres near me" })}</h1>
+      <h1 className="text-2xl font-bold">{t({ fr: "Centres de santé près de moi", en: "Health centres near me" })}</h1>
+      <Speech mood="point" audioKey="bulle-centres">{t({ fr: "Regarde, voici les centres de santé autour de toi. Repère le plus proche avant le jour de l'accouchement.", en: "Look, here are the health centres around you. Find the closest one before the day of the birth." })}</Speech>
       <button onClick={locate} className="btn bg-mama-500 text-white">🎯 {t({ fr: "Utiliser ma position", en: "Use my location" })}</button>
       <div ref={mapDiv} className="h-[360px] w-full rounded-2xl border border-mama-100 z-0" />
 

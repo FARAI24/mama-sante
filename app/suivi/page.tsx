@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import { ANC_CONTACTS } from "@/lib/content";
+import Grandma, { Speech } from "@/components/Grandma";
+import ListenButton from "@/components/ListenButton";
+
 
 const DAY = 86_400_000;
 
@@ -36,7 +39,8 @@ export default function Suivi() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">🤰 {t({ fr: "Mon suivi de grossesse", en: "My pregnancy tracking" })}</h1>
+      <h1 className="text-2xl font-bold">{t({ fr: "Mon suivi de grossesse", en: "My pregnancy tracking" })}</h1>
+      <Speech mood="explain" audioKey="bulle-suivi">{t({ fr: "Dis-moi quand tes dernières règles ont commencé, et je te dirai où tu en es et quand aller à ta prochaine visite.", en: "Tell me when your last period started, and I'll tell you how far along you are and when your next visit is." })}</Speech>
 
       <div className="card space-y-3">
         <label className="block font-semibold" htmlFor="lmp">
@@ -70,8 +74,8 @@ export default function Suivi() {
 
           {info.next && (
             <div className="card border-soin-500 bg-soin-50">
-              <p className="font-semibold text-soin-700">📅 {t({ fr: "Prochaine consultation prénatale", en: "Next antenatal visit" })} : {t(info.next.label)} ({info.next.week} {t({ fr: "sem.", en: "wks" })})</p>
-              <p>{t(info.next.focus)}</p>
+              <div className="flex items-center gap-3"><Grandma mood="explain" item="calendar" size={64} className="shrink-0" /><div><p className="font-semibold text-soin-700">{t({ fr: "Prochaine consultation prénatale", en: "Next antenatal visit" })} : {t(info.next.label)} ({info.next.week} {t({ fr: "sem.", en: "wks" })})</p>
+              <p>{t(info.next.focus)}</p></div><ListenButton compact text={`${t({ fr: "Ta prochaine consultation", en: "Your next visit" })} : ${info.next.week} ${t({ fr: "semaines", en: "weeks" })}. ${t(info.next.focus)}`} /></div>
             </div>
           )}
 

@@ -21,6 +21,8 @@ export const UI = {
     fr: "Accompagner chaque grossesse pour que chaque bébé naisse et vive en bonne santé.",
     en: "Supporting every pregnancy so every baby is born and lives healthy.",
   },
+  // Nom de la grand-mère guide : à remplacer par le nom choisi (ex. un mot fulfulde vérifié)
+  grandma: { fr: "Grand-mère", en: "Grandma" },
   navHome: { fr: "Accueil", en: "Home" },
   navTracking: { fr: "Mon suivi", en: "My tracking" },
   navRisks: { fr: "Signes de danger", en: "Danger signs" },
